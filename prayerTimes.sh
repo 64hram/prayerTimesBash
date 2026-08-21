@@ -13,9 +13,8 @@ for pm in {0..11} ; do
 done
 )"
 
-
-times24hr="$(sed -e 's/ \?\(AM\|\PM\)//g' -f <(echo "$times24hr") <<< "$times")"
-
+times24hr="$(sed -f <(echo "$times24hr") <<< "$times")"
+times24hr="$(sed -e 's/ \?\(AM\|\PM\)//g' <<< "$times24hr")"
 
 prayerTimes="$(echo ${names[@]} && echo $times24hr)"
 echo "$prayerTimes" | column -t
